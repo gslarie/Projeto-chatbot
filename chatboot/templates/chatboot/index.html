@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset-="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saúde Perto</title>
+</head>
+<body>
+
+    <h1>Saúde Perto</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="mensagem"
+            placeholder="Digite sua mensagem..."
+            required
+        >
+
+        <button type="submit">Enviar</button>
+    </form>
+
+    {% if mensagem %}
+        <p>Você escreveu: {{ mensagem }}</p>
+    {% endif %}
+
+</body>
+</html>
